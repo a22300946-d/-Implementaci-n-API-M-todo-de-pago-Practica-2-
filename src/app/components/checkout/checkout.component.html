@@ -1,0 +1,71 @@
+<section class="checkout">
+
+  <div class="checkout-header">
+    <h1>Finalizar compra</h1>
+    <p>Revisa tu pedido y completa el pago</p>
+  </div>
+
+  @if (carrito().length === 0) {
+
+    <div class="empty">
+      <p>Tu carrito está vacío</p>
+
+      <button class="btn-primary" routerLink="/">
+        Ir al catálogo
+      </button>
+    </div>
+
+  } @else {
+
+    <div class="checkout-wrapper">
+
+      <!-- RESUMEN -->
+      <div class="checkout-summary">
+
+        <h3>Resumen</h3>
+
+        @for (p of carrito(); track p.id) {
+  <div class="checkout-item">
+    <span>{{ p.name }}</span>
+
+    <span>
+      {{ p.cantidad || 1 }} x ${{ p.price }}
+    </span>
+
+    <strong>
+      ${{ p.price * (p.cantidad || 1) }}
+    </strong>
+  </div>
+}
+
+        <div class="divider"></div>
+
+        <div class="total">
+          <span>Total</span>
+          <strong>${{ total() }}</strong>
+        </div>
+
+        <button class="btn-secondary" routerLink="/">
+          ← Seguir comprando
+        </button>
+
+      </div>
+
+      <!-- PAGO -->
+      <div class="checkout-payment">
+
+        <h3>Pago seguro</h3>
+
+        <div class="paypal-box">
+          <div #paypalButtonContainer></div>
+        </div>
+
+        <p class="mensaje">{{ mensaje }}</p>
+
+      </div>
+
+    </div>
+
+  }
+
+</section>

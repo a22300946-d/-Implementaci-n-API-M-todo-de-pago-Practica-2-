@@ -1,0 +1,59 @@
+<section class="cart">
+
+  <h2 class="cart-title">🛒 Carrito de compra</h2>
+
+  @if (carrito().length === 0) {
+
+    <p class="cart-empty">Tu carrito está vacío</p>
+
+  } @else {
+
+    <ul class="cart-list">
+
+      @for (producto of carrito(); track producto.id) {
+
+        <li class="cart-item">
+
+          <div class="cart-info">
+            <span class="cart-name">
+  {{ producto.name }} x{{ producto.cantidad || 1 }}
+</span>
+
+<span class="cart-price">
+  $ {{ producto.price * (producto.cantidad || 1) }}
+</span>
+          </div>
+
+          <button class="btn-remove" (click)="quitar(producto.id)">
+            Quitar
+          </button>
+
+        </li>
+
+      }
+
+    </ul>
+
+    <div class="cart-total">
+      Total: <strong>$ {{ total() }}</strong>
+    </div>
+
+<div #paypalButtonContainer style="margin-top: 20px;"></div>
+
+    <div class="cart-actions">
+
+      <button class="btn-clear" (click)="vaciar()">
+        Vaciar carrito
+      </button>
+
+      
+
+      <button class="btn-xml" (click)="irCheckout()">
+  Pagar con PayPal
+</button>
+
+    </div>
+
+  }
+
+</section>
